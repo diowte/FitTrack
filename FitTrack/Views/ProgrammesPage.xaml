@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitTrack.Views.ProgrammesPage"
+             Title="Programmes"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="18">
+
+            <Border StrokeThickness="0"
+                    BackgroundColor="#16A34A"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📋 Programmes"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Crée, modifie et organise tes plans d'entraînement"
+                           FontSize="15"
+                           TextColor="#DCFCE7" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#DCFCE7"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Ajouter ou modifier un programme"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <Entry x:Name="searchProgrammeEntry"
+                           Placeholder="🔎 Recherche par nom"
+                           TextChanged="OnSearchProgrammeTextChanged" />
+
+                    <Label Text="Nom du programme"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Entry x:Name="nomEntry"
+                           Placeholder="Ex : Full Body Débutant" />
+
+                    <Label Text="Description"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Editor x:Name="descriptionEditor"
+                            Placeholder="Décris les objectifs ou le contenu du programme"
+                            AutoSize="TextChanges"
+                            HeightRequest="110" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Ajouter"
+                                Clicked="OnAjouterProgrammeClicked"
+                                BackgroundColor="#16A34A"
+                                TextColor="White"
+                                CornerRadius="14"
+                                HorizontalOptions="FillAndExpand" />
+
+                        <Button Text="Modifier"
+                                Clicked="OnModifierProgrammeClicked"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="14"
+                                HorizontalOptions="FillAndExpand" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="Annuler la sélection"
+                            Clicked="OnAnnulerSelectionClicked"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Programmes enregistrés"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A" />
+
+            <CollectionView x:Name="programmesCollection"
+                            SelectionMode="Single"
+                            SelectionChanged="OnProgrammeSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E2E8F0"
+                                StrokeThickness="1"
+                                BackgroundColor="White"
+                                StrokeShape="RoundRectangle 22"
+                                Padding="16"
+                                Margin="0,6">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Nom}"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="#0F172A" />
+
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="#ECFDF5"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="8">
+                                    <Label Text="{Binding Description, StringFormat='📝 {0}'}"
+                                           FontSize="14"
+                                           TextColor="#166534" />
+                                </Border>
+
+                                <Label Text="{Binding DateCreation, StringFormat='📅 Créé le : {0:dd/MM/yyyy HH:mm}'}"
+                                       FontSize="13"
+                                       TextColor="#64748B" />
+
+                                <Button Text="Supprimer"
+                                        Clicked="OnDeleteProgrammeClicked"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#DC2626"
+                                        TextColor="White"
+                                        CornerRadius="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitTrack.Views.ProfilPage"
+             Title="Profil"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="18">
+
+            <Border StrokeThickness="0"
+                    BackgroundColor="#7C3AED"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="👤 Profil"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Gère les utilisateurs et leurs objectifs sportifs"
+                           FontSize="15"
+                           TextColor="#E9D5FF" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#E9D5FF"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Ajouter ou modifier un utilisateur"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <Entry x:Name="searchUserEntry"
+                           Placeholder="🔎 Recherche par nom"
+                           TextChanged="OnSearchUserTextChanged" />
+
+                    <Label Text="Nom"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Entry x:Name="nomEntry"
+                           Placeholder="Ex : Ahmad" />
+
+                    <Label Text="Âge"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Entry x:Name="ageEntry"
+                           Placeholder="Ex : 22"
+                           Keyboard="Numeric" />
+
+                    <Label Text="Poids"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Entry x:Name="poidsEntry"
+                           Placeholder="Ex : 75"
+                           Keyboard="Numeric" />
+
+                    <Label Text="Objectif"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Entry x:Name="objectifEntry"
+                           Placeholder="Ex : prise de masse" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Ajouter"
+                                Clicked="OnSaveClicked"
+                                BackgroundColor="#16A34A"
+                                TextColor="White"
+                                CornerRadius="14"
+                                HorizontalOptions="FillAndExpand" />
+
+                        <Button Text="Modifier"
+                                Clicked="OnModifierClicked"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="14"
+                                HorizontalOptions="FillAndExpand" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="Annuler la sélection"
+                            Clicked="OnAnnulerSelectionClicked"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Statistiques utilisateurs"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+                    <Label x:Name="totalUtilisateursLabel" Text="Total utilisateurs : 0" FontSize="15" />
+                    <Label x:Name="poidsMoyenLabel" Text="Poids moyen : 0 kg" FontSize="15" />
+                    <Label x:Name="ageMoyenLabel" Text="Âge moyen : 0 ans" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Utilisateurs enregistrés"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A" />
+
+            <CollectionView x:Name="utilisateursCollection"
+                            SelectionMode="Single"
+                            SelectionChanged="OnUtilisateurSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E2E8F0"
+                                StrokeThickness="1"
+                                BackgroundColor="White"
+                                StrokeShape="RoundRectangle 22"
+                                Padding="16"
+                                Margin="0,6">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Nom}"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="#0F172A" />
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border StrokeThickness="0"
+                                            BackgroundColor="#DBEAFE"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4">
+                                        <Label Text="{Binding Age, StringFormat='🎂 {0} ans'}"
+                                               FontSize="13"
+                                               TextColor="#1D4ED8" />
+                                    </Border>
+
+                                    <Border StrokeThickness="0"
+                                            BackgroundColor="#DCFCE7"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4">
+                                        <Label Text="{Binding Poids, StringFormat='⚖️ {0} kg'}"
+                                               FontSize="13"
+                                               TextColor="#15803D" />
+                                    </Border>
+                                </HorizontalStackLayout>
+
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="#F5F3FF"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="10">
+                                    <Label Text="{Binding Objectif, StringFormat='🎯 {0}'}"
+                                           FontSize="14"
+                                           TextColor="#6D28D9" />
+                                </Border>
+
+                                <Button Text="Supprimer"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#DC2626"
+                                        TextColor="White"
+                                        CornerRadius="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

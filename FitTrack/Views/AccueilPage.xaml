@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitTrack.Views.AccueilPage"
+             Title="Accueil"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="18">
+
+            <Border StrokeThickness="0"
+                    BackgroundColor="#2563EB"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🏋️ FitTrack"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+
+                    <Label Text="Tableau de bord sportif intelligent"
+                           FontSize="16"
+                           TextColor="#DBEAFE" />
+
+                    <Label x:Name="dateAujourdhuiLabel"
+                           Text="Aujourd'hui"
+                           FontSize="13"
+                           TextColor="#BFDBFE" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        Stroke="#DBEAFE"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="👤 Utilisateurs"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                        <Label x:Name="totalUtilisateursLabel"
+                               Text="0"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="#2563EB" />
+                        <Label Text="Profils enregistrés"
+                               FontSize="12"
+                               TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        Stroke="#DCFCE7"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📋 Programmes"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                        <Label x:Name="totalProgrammesLabel"
+                               Text="0"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="#16A34A" />
+                        <Label Text="Plans d'entraînement"
+                               FontSize="12"
+                               TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        Stroke="#FECACA"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🔥 Séances"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                        <Label x:Name="totalSeancesLabel"
+                               Text="0"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="#DC2626" />
+                        <Label Text="Historique total"
+                               FontSize="12"
+                               TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        Stroke="#E9D5FF"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="⏱️ Minutes totales"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                        <Label x:Name="totalMinutesLabel"
+                               Text="0"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="#7C3AED" />
+                        <Label Text="Temps cumulé"
+                               FontSize="12"
+                               TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="0"
+                        Stroke="#FED7AA"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📊 Durée moyenne"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                        <Label x:Name="dureeMoyenneLabel"
+                               Text="0 min"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="#EA580C" />
+                        <Label Text="Par séance"
+                               FontSize="12"
+                               TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="1"
+                        Stroke="#CFFAFE"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📅 Aujourd'hui"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                        <Label x:Name="seancesAujourdhuiLabel"
+                               Text="0"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="#0891B2" />
+                        <Label Text="Séances du jour"
+                               FontSize="12"
+                               TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Border Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="🕒 Activité récente"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F8FAFC"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="12">
+                        <Label x:Name="dernierUtilisateurLabel"
+                               Text="Dernier utilisateur : Aucun"
+                               FontSize="16"
+                               TextColor="#334155" />
+                    </Border>
+
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F8FAFC"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="12">
+                        <Label x:Name="dernierProgrammeLabel"
+                               Text="Dernier programme : Aucun"
+                               FontSize="16"
+                               TextColor="#334155" />
+                    </Border>
+
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F8FAFC"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="12">
+                        <Label x:Name="derniereSeanceLabel"
+                               Text="Dernière séance : Aucune"
+                               FontSize="16"
+                               TextColor="#334155" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

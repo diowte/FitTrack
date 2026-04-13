@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitTrack.Views.HistoriquePage"
+             Title="Historique"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="18">
+
+            <Border StrokeThickness="0"
+                    BackgroundColor="#F97316"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔥 Historique"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Analyse tes séances et visualise ta progression"
+                           FontSize="15"
+                           TextColor="#FFEDD5" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#FED7AA"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Ajouter ou modifier une séance"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <Label Text="Programme"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Picker x:Name="programmePicker"
+                            Title="Choisir un programme"
+                            ItemDisplayBinding="{Binding Nom}" />
+
+                    <Label Text="Durée (minutes)"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Entry x:Name="dureeEntry"
+                           Placeholder="Ex : 45"
+                           Keyboard="Numeric" />
+
+                    <Label Text="Notes"
+                           FontSize="14"
+                           TextColor="#334155" />
+                    <Editor x:Name="notesEditor"
+                            Placeholder="Ex : séance intense, bon ressenti..."
+                            AutoSize="TextChanges"
+                            HeightRequest="100" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Ajouter"
+                                Clicked="OnAjouterSeanceClicked"
+                                BackgroundColor="#16A34A"
+                                TextColor="White"
+                                CornerRadius="14"
+                                HorizontalOptions="FillAndExpand" />
+
+                        <Button Text="Modifier"
+                                Clicked="OnModifierSeanceClicked"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="14"
+                                HorizontalOptions="FillAndExpand" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="Annuler la sélection"
+                            Clicked="OnAnnulerSelectionClicked"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Statistiques"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+                    <Label x:Name="totalSeancesLabel" Text="Total séances : 0" FontSize="15" />
+                    <Label x:Name="totalMinutesLabel" Text="Total minutes : 0" FontSize="15" />
+                    <Label x:Name="moyenneMinutesLabel" Text="Durée moyenne : 0 min" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="📊 Graphique des durées"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <CollectionView x:Name="graphiqueCollection"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4" Margin="0,5">
+                                    <Label Text="{Binding Titre}"
+                                           FontSize="14"
+                                           TextColor="#334155" />
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <Border Grid.Column="0"
+                                                HeightRequest="24"
+                                                BackgroundColor="#FFEDD5"
+                                                StrokeThickness="0"
+                                                HorizontalOptions="Start"
+                                                WidthRequest="{Binding LargeurBarre}"
+                                                StrokeShape="RoundRectangle 10" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding ValeurTexte}"
+                                               VerticalOptions="Center"
+                                               FontAttributes="Bold"
+                                               TextColor="#9A3412" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Recherche et filtre"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <Entry x:Name="searchSeanceEntry"
+                           Placeholder="🔎 Recherche par notes ou programme"
+                           TextChanged="OnSearchSeanceTextChanged" />
+
+                    <Picker x:Name="filtreProgrammePicker"
+                            Title="Tous les programmes"
+                            SelectedIndexChanged="OnFiltreProgrammeChanged"
+                            ItemDisplayBinding="{Binding Nom}" />
+
+                    <Button Text="Réinitialiser le filtre"
+                            Clicked="OnResetFiltreClicked"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Séances enregistrées"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A" />
+
+            <CollectionView x:Name="seancesCollection"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSeanceSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E2E8F0"
+                                StrokeThickness="1"
+                                BackgroundColor="White"
+                                StrokeShape="RoundRectangle 22"
+                                Padding="16"
+                                Margin="0,6">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding NomProgramme}"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="#0F172A" />
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border StrokeThickness="0"
+                                            BackgroundColor="#DBEAFE"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4">
+                                        <Label Text="{Binding DateSeance, StringFormat='📅 {0:dd/MM/yyyy}'}"
+                                               FontSize="13"
+                                               TextColor="#1D4ED8" />
+                                    </Border>
+
+                                    <Border StrokeThickness="0"
+                                            BackgroundColor="#FED7AA"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4">
+                                        <Label Text="{Binding DureeMinutes, StringFormat='⏱️ {0} min'}"
+                                               FontSize="13"
+                                               TextColor="#C2410C" />
+                                    </Border>
+                                </HorizontalStackLayout>
+
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="#F8FAFC"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="10">
+                                    <Label Text="{Binding Notes, StringFormat='📝 {0}'}"
+                                           FontSize="14"
+                                           TextColor="#475569" />
+                                </Border>
+
+                                <Button Text="Supprimer"
+                                        Clicked="OnDeleteSeanceClicked"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#DC2626"
+                                        TextColor="White"
+                                        CornerRadius="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
